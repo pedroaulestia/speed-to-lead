@@ -1,0 +1,15 @@
+{
+  "name": "speed-to-lead",
+  "version": "1.0.0",
+  "description": "María writes on WhatsApp at 9:14 pm. This decides who calls her, and what happens if nobody does.",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node --env-file=.env server/index.js"
+  }
+}

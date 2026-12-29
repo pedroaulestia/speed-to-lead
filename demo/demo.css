@@ -1,0 +1,107 @@
+@font-face { font-family: Display; src: url(fonts/funnel-display.woff2) format('woff2'); font-weight: 300 800; font-display: swap }
+@font-face { font-family: Sans; src: url(fonts/funnel-sans.woff2) format('woff2'); font-weight: 300 800; font-display: swap }
+
+:root {
+  --plum: #2a0f35; --orange: #ff5a1f; --yellow: #ffbf2b; --pink: #ff8db5; --green: #009c86; --blue: #2b3fe0; --cream: #fff0ea; --mint: #b9e5dc;
+  --sky: #220c2b; --ink: var(--cream); --dark: #321540; --stripe: #2b1137; --size: 64px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0 }
+[hidden] { display: none !important }
+html { background: var(--sky) }
+body { min-height: 100svh; font: 500 17px/1.4 Sans, system-ui, sans-serif; color: var(--ink); background: var(--sky); overflow-x: hidden; -webkit-font-smoothing: antialiased }
+button, input { font: inherit; color: inherit; border: 0; border-radius: 0; background: none }
+button { cursor: pointer; touch-action: manipulation }
+ul, ol { list-style: none }
+a { color: inherit }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px }
+
+#ball { position: fixed; left: 0; top: 0; width: 46vmin; height: 46vmin; margin: -23vmin; border-radius: 50%; background: var(--ball, #321540); will-change: transform; pointer-events: none }
+header, main { position: relative }
+header { display: flex; justify-content: space-between; align-items: center; height: 64px; max-width: 1400px; margin: auto; padding: 0 clamp(18px, 4vw, 52px) }
+header a { font: 700 18px Display; text-decoration: none; letter-spacing: -.01em; padding: 10px 0 }
+#language { font: 600 16px Sans; text-decoration: underline; text-underline-offset: 4px }
+
+main { display: grid; grid-template: 'office phone' minmax(0, 1fr) / minmax(0, 1fr) 372px; gap: clamp(28px, 5vw, 72px); height: calc(100svh - 64px); min-height: 640px; max-width: 1400px; margin: auto; padding: 0 clamp(18px, 4vw, 52px) }
+
+/* The office */
+#office { grid-area: office; display: flex; flex-direction: column; min-height: 0; padding-bottom: 28px }
+#title { font: 600 clamp(17px, 1.7vw, 21px)/1.25 Sans; order: -1 }
+#clock { font: 800 clamp(76px, 11.4vw, 158px)/.92 Display; letter-spacing: -.055em; margin: 4px 0 4px -.04em; white-space: nowrap }
+#clock span { display: inline-block; text-align: center }
+#clock .digit { width: .59em }
+#clock small { font-size: .42em; letter-spacing: -.03em; margin-left: .2em }
+#windows { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(10px, 1.6vw, 22px); margin: 22px 0 20px }
+#windows li { position: relative; font-size: 15px; line-height: 1.25 }
+#windows b { display: block; margin-top: 10px; font: 700 20px/1.15 Display; letter-spacing: -.01em }
+.window { position: relative; display: block; height: clamp(120px, 23vh, 230px); background: var(--wall); overflow: hidden; transition: box-shadow .3s }
+.window svg { position: absolute; left: 50%; bottom: 0; height: 104%; transform: translateX(-50%) translateY(var(--sit, 0)); transition: transform .5s cubic-bezier(.2, 1.2, .4, 1) var(--late, 0ms) }
+.window::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(var(--dark) 0 13px, var(--stripe) 13px 16px); transition: transform .55s cubic-bezier(.6, 0, .3, 1) var(--late, 0ms) }
+.awake .window::after { transform: translateY(-102%) }
+li:not(.awake) .window { --sit: 60% }
+.owner .window { box-shadow: 0 0 0 6px var(--orange) }
+.eyes { transition: transform .3s }
+.owner .eyes { transform: translate(1.6px, -1.6px) }
+
+#controls { display: flex; flex-wrap: wrap; gap: 10px; min-height: 48px }
+#controls button, #controls a { min-height: 48px; padding: 0 20px; display: inline-flex; align-items: center; font-weight: 650; text-decoration: none; background: var(--cream); color: var(--plum) }
+#controls .main { background: var(--orange) }
+#controls :hover { filter: brightness(1.06) }
+#controls :disabled { opacity: .5; cursor: default }
+#story { flex: 1; min-height: 72px; margin-top: 18px; overflow-y: auto; scrollbar-width: none; -webkit-mask: linear-gradient(transparent, #000 18px); mask: linear-gradient(transparent, #000 18px); padding-top: 14px }
+#story li { display: grid; grid-template-columns: 84px 1fr; padding: 3px 0; animation: enter .4s both }
+#story time { font-weight: 700 }
+
+/* María's phone */
+#phone { grid-area: phone; align-self: end; display: flex; flex-direction: column; height: min(100%, 640px); background: #fff; color: var(--plum) }
+#top { display: flex; align-items: center; gap: 12px; padding: 14px 18px; background: var(--mint); font-size: 15px; line-height: 1.3 }
+#top svg { flex: none; width: 52px; height: 52px; border-radius: 50% }
+#chat { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 18px; scrollbar-width: none }
+#chat li { max-width: 86%; padding: 10px 14px; border-radius: 18px; animation: enter .28s both; overflow-wrap: anywhere }
+#chat li:first-child { margin-top: auto }
+.bot { align-self: flex-start; background: var(--cream); border-bottom-left-radius: 0 !important }
+.me { align-self: flex-end; background: var(--mint); border-bottom-right-radius: 0 !important }
+.ring { align-self: center; display: flex; align-items: center; gap: 10px; background: var(--green); color: #fff; font-weight: 650; border-radius: 0 !important }
+.ring i { width: 12px; height: 12px; border-radius: 50%; background: #fff; animation: ring 1s infinite }
+.dots { display: flex; gap: 5px; padding: 16px 14px !important }
+.dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--plum); animation: dots 1s infinite }
+.dots i:nth-child(2) { animation-delay: .15s } .dots i:nth-child(3) { animation-delay: .3s }
+#answer { padding: 0 18px 18px }
+#ideas { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px }
+#ideas button { min-height: 44px; padding: 8px 14px; background: var(--orange); color: var(--plum); font-weight: 650; text-align: left; animation: enter .3s both }
+#line { display: flex; border: 2px solid var(--plum) }
+#line input { flex: 1; min-width: 0; height: 44px; padding: 0 12px; outline-offset: -3px; font-size: 16px }
+#line input::placeholder { color: #75607d; opacity: 1 }
+#line button { padding: 0 16px; background: var(--plum); color: var(--cream); font-weight: 650 }
+
+/* The contact, which travels from the phone to whoever has it */
+#contact { position: absolute; left: 0; top: 0; width: var(--size); height: var(--size); margin: calc(var(--size) / -2); opacity: 0; pointer-events: none; transition: transform .75s cubic-bezier(.5, 0, .2, 1), opacity .3s }
+#contact.here { opacity: 1 }
+#contact svg { display: block; width: 100%; height: 100%; overflow: visible }
+#left { transition: stroke .3s }
+
+@keyframes enter { from { opacity: 0; transform: translateY(8px) } }
+@keyframes dots { 0%, 60%, 100% { transform: none } 30% { transform: translateY(-5px) } }
+@keyframes ring { 50% { opacity: .25 } }
+
+@media (max-width: 900px) {
+  :root { --size: 44px }
+  header { height: 54px }
+  main { display: flex; flex-direction: column; gap: 0; height: auto; min-height: 0 }
+  #office { display: contents }
+  #title { order: 0 }
+  #clock { order: 1; margin: 4px 0 2px -.04em; font-size: clamp(72px, 21vw, 140px) }
+  #now { order: 2 }
+  #phone { order: 3; align-self: stretch; height: 400px; transition: height .6s cubic-bezier(.5, 0, .2, 1); margin: 18px calc(-1 * clamp(18px, 4vw, 52px)) 0 }
+  /* Once somebody has María, her phone makes room for the office. */
+  .assigned #phone { height: 214px }
+  .assigned #answer { display: none }
+  .assigned #chat { padding: 14px 18px }
+  #windows { order: 4; margin: 28px 0 16px }
+  #controls { order: 5; min-height: 48px }
+  #story { order: 6; flex: none; min-height: 190px; overflow: visible; -webkit-mask: none; mask: none; margin: 14px 0 0; padding: 0 0 30px }
+  #windows li { font-size: 13px } #windows b { font-size: 16px; margin-top: 7px }
+  .window { height: clamp(96px, 27vw, 200px) }
+  .owner .window { box-shadow: 0 0 0 4px var(--orange) }
+  #controls button, #controls a { flex: 1; justify-content: center; padding: 0 12px; text-align: center; line-height: 1.15 }
+}
+@media (prefers-reduced-motion: reduce) { *, *::after { animation: none !important; transition: none !important } }
